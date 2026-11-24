@@ -1,0 +1,28 @@
+# Local datasets and derived biometric data
+data/*
+!data/README.md
+
+# Build and generated files
+build/
+cmake-build-*/
+dist/
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# Local environments and credentials
+.venv/
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
