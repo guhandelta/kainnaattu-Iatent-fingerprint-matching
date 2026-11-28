@@ -4,7 +4,7 @@ Research prototype for ranking candidate fingerprints from a single latent impre
 
 ## Current stage
 
-**Stage 0 — repository scaffold.** This initial commit establishes the project layout and Git hygiene. No matcher, application, dataset, benchmark, or test is implemented yet.
+**Stage 1 — core build and data contracts.** The repository now has a reproducible C++17/CMake test target and the first dependency-free types for images, impressions, minutiae, search options, and candidate evidence. Matching is not implemented yet.
 
 ## What this commit adds
 
@@ -12,6 +12,9 @@ Research prototype for ranking candidate fingerprints from a single latent impre
 - Separate areas for optional Python model adapters, the examiner application, benchmarks, scripts, documentation, and synthetic examples.
 - A `data/` location with instructions to keep restricted fingerprint data out of Git.
 - Ignore rules for datasets, build output, local environments, and credentials.
+- A CMake build and test target for the C++ core.
+- Validated data contracts for image metadata, minutiae, impressions, search options, and candidate evidence.
+- Synthetic contract tests that reject malformed dimensions, resolution, identity, and quality values.
 
 ## Project layout
 
@@ -30,7 +33,23 @@ Research prototype for ranking candidate fingerprints from a single latent impre
 
 ## Development and verification
 
-There is no runnable code at Stage 0. The first implementation chunk will add a reproducible build and versioned fingerprint/search data contracts. Each future development commit will update this file with the new capability, its test command and result, the current stage, and the next planned step.
+Build and test this stage with:
+
+```bash
+cmake -S . -B build -DKAINNAATTU_BUILD_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+The contract tests pass locally with the available compiler. CMake is declared as the reproducible build path but is not installed on this machine yet; the direct verification command used for this commit was:
+
+```bash
+clang++ -std=c++17 -Wall -Wextra -Wpedantic -Icore/include \
+  core/tests/types_tests.cpp -o /private/tmp/kainnaattu-types-tests
+/private/tmp/kainnaattu-types-tests
+```
+
+Each future development commit will update this file with the new capability, its test command and result, the current stage, and the next planned step.
 
 ## Data and use boundaries
 
