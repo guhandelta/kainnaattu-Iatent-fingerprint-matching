@@ -16,6 +16,7 @@ Research prototype for ranking candidate fingerprints from a single latent impre
 - Validated data contracts for image metadata, minutiae, impressions, search options, and candidate evidence.
 - Synthetic contract tests that reject malformed dimensions, resolution, identity, and quality values.
 - Deterministic synthetic minutiae fixtures for known rigid transforms, missing minutiae, and false minutiae.
+- An independent right-angle known-answer check for the fixture transform.
 
 ## Project layout
 

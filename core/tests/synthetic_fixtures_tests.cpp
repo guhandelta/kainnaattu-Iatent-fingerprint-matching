@@ -24,9 +24,10 @@ void applies_known_rotation_and_translation() {
     const auto transformed = latent_matcher::test_fixtures::transformed_minutiae(
         source, transform);
 
-    const auto expected = latent_matcher::test_fixtures::transform_point(
-        source.front().position, transform);
-    expect_same_point(transformed.front().position, expected);
+    // Independent known answer for a 90-degree rotation and translation.
+    const auto right_angle = latent_matcher::test_fixtures::transformed_minutiae(
+        source, {std::acos(-1.0) / 2.0, {25.0, -18.0}});
+    expect_same_point(right_angle.front().position, {-5.0, 22.0});
     expect_close(transformed.front().orientation_radians,
                  source.front().orientation_radians + transform.rotation_radians);
 }
