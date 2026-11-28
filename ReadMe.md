@@ -4,7 +4,7 @@ Research prototype for ranking candidate fingerprints from a single latent impre
 
 ## Current stage
 
-**Stage 1 — core build and data contracts.** The repository now has a reproducible C++17/CMake test target and the first dependency-free types for images, impressions, minutiae, search options, and candidate evidence. Matching is not implemented yet.
+**Stage 2 — synthetic geometry fixtures.** The repository now has deterministic test fixtures for known rigid rotation and translation, plus controlled missing and false minutiae. The matcher itself is not implemented yet.
 
 ## What this commit adds
 
@@ -15,6 +15,7 @@ Research prototype for ranking candidate fingerprints from a single latent impre
 - A CMake build and test target for the C++ core.
 - Validated data contracts for image metadata, minutiae, impressions, search options, and candidate evidence.
 - Synthetic contract tests that reject malformed dimensions, resolution, identity, and quality values.
+- Deterministic synthetic minutiae fixtures for known rigid transforms, missing minutiae, and false minutiae.
 
 ## Project layout
 
@@ -41,12 +42,16 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-The contract tests pass locally with the available compiler. CMake is declared as the reproducible build path but is not installed on this machine yet; the direct verification command used for this commit was:
+The contract and geometry tests pass locally with the available compiler. CMake is declared as the reproducible build path but is not installed on this machine yet; the direct verification commands used for this commit were:
 
 ```bash
 clang++ -std=c++17 -Wall -Wextra -Wpedantic -Icore/include \
   core/tests/types_tests.cpp -o /private/tmp/kainnaattu-types-tests
 /private/tmp/kainnaattu-types-tests
+
+clang++ -std=c++17 -Wall -Wextra -Wpedantic -Icore/include \
+  core/tests/synthetic_fixtures_tests.cpp -o /private/tmp/kainnaattu-synthetic-tests
+/private/tmp/kainnaattu-synthetic-tests
 ```
 
 Each future development commit will update this file with the new capability, its test command and result, the current stage, and the next planned step.

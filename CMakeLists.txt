@@ -19,4 +19,12 @@ if(KAINNAATTU_BUILD_TESTS)
     )
     target_link_libraries(latent_matcher_core_tests PRIVATE latent_matcher_core)
     add_test(NAME latent_matcher_core_tests COMMAND latent_matcher_core_tests)
+
+    add_executable(latent_matcher_synthetic_fixture_tests
+        core/tests/synthetic_fixtures_tests.cpp
+    )
+    target_link_libraries(latent_matcher_synthetic_fixture_tests PRIVATE latent_matcher_core)
+    add_test(NAME latent_matcher_synthetic_fixture_tests
+        COMMAND latent_matcher_synthetic_fixture_tests
+    )
 endif()
